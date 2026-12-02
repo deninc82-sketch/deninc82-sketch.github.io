@@ -4,213 +4,236 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Вхід на сайт</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
     <style>
         * {
-            padding: 0;
             margin: 0;
+            padding: 0;
             box-sizing: border-box;
         }
 
         body {
             font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            height: 100vh;
-        }
-
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
+            background-color: #f4f6f9;
+            color: #333;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            z-index: 1000;
         }
 
-        .modal-container {
-            background-color: #f9f9f9;
+        .page-wrapper {
+            text-align: center;
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-text {
+            margin: 15px 0 25px;
+            font-size: 16px;
+            color: #555;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .hide {
+            display: none !important;
+        }
+
+        /* Модальне вікно */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.55);
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
             width: 100%;
             max-width: 420px;
             padding: 30px;
-            border: 2px solid #333;
-            border-radius: 8px;
+            border-radius: 10px;
             position: relative;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
         }
 
-        .close-modal-btn {
+        /* Кнопка закриття (хрестик) */
+        .close-btn {
             position: absolute;
-            top: 10px;
-            right: 15px;
-            background: transparent;
+            top: 15px;
+            right: 18px;
+            background: none;
             border: none;
-            font-size: 28px;
-            font-weight: bold;
-            color: #333;
+            font-size: 26px;
+            line-height: 1;
+            color: #888;
             cursor: pointer;
+            transition: color 0.2s;
         }
 
-        .close-modal-btn:hover {
-            color: #e60202;
+        .close-btn:hover {
+            color: #222;
         }
 
-        .modal-container h2 {
-            text-align: center;
-            color: #333;
-            margin-bottom: 25px;
+        .modal-content h2 {
+            margin-bottom: 6px;
+            color: #2c3e50;
         }
 
-        .form-group {
+        .subtitle {
+            font-size: 14px;
+            color: #7f8c8d;
             margin-bottom: 20px;
+        }
+
+        /* Поля форми (стилі форми реєстрації/входу) */
+        .form-group {
+            margin-bottom: 16px;
+            text-align: left;
         }
 
         .form-group label {
             display: block;
-            margin-bottom: 8px;
-            color: #333;
+            margin-bottom: 6px;
             font-weight: bold;
-        }
-
-        .form-group input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
             font-size: 14px;
+            color: #34495e;
         }
 
-        .form-group input:focus {
-            border-color: #e60202;
+        .form-group input[type="text"],
+        .form-group input[type="password"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="password"]:focus {
             outline: none;
+            border-color: #2980b9;
         }
 
-        .form-group-checkbox {
+        /* Прапорець "Запам'ятати мене" */
+        .checkbox-group {
             display: flex;
             align-items: center;
-            margin-bottom: 25px;
+            gap: 8px;
+            margin-bottom: 22px;
         }
 
-        .form-group-checkbox input {
-            margin-right: 10px;
-            cursor: pointer;
+        .checkbox-group input[type="checkbox"] {
             width: 16px;
             height: 16px;
-        }
-
-        .form-group-checkbox label {
-            color: #333;
             cursor: pointer;
-            font-size: 14px;
         }
 
+        .checkbox-group label {
+            margin-bottom: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        /* Кнопки форми */
         .form-actions {
             display: flex;
-            gap: 15px;
+            gap: 10px;
         }
 
         .btn {
-            flex: 1;
-            padding: 12px;
-            font-size: 16px;
-            font-weight: bold;
+            padding: 10px 18px;
             border: none;
-            border-radius: 4px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
             cursor: pointer;
-            transition: background-color 0.2s ease, color 0.2s ease;
+            transition: background-color 0.2s;
         }
 
-        .btn-submit {
-            background-color: #333;
+        .form-actions .btn {
+            flex: 1;
+        }
+
+        .btn-primary {
+            background-color: #2ecc71;
             color: white;
         }
 
-        .btn-submit:hover {
-            background-color: #e60202;
+        .btn-primary:hover {
+            background-color: #27ae60;
         }
 
-        .btn-cancel {
-            background-color: transparent;
-            color: #333;
-            border: 2px solid #333;
-        }
-
-        .btn-cancel:hover {
-            background-color: #777;
+        .btn-cancel,
+        .btn-secondary {
+            background-color: #e74c3c;
             color: white;
-            border-color: #777;
+        }
+
+        .btn-cancel:hover,
+        .btn-secondary:hover {
+            background-color: #c0392b;
         }
     </style>
 </head>
 <body>
 
-    <div class="modal-overlay" id="loginModal">
-        <div class="modal-container">
-            <button type="button" class="close-modal-btn" id="closeModalBtn">&times;</button>
+    <div class="page-wrapper">
+        <h1>Головна сторінка</h1>
+        <p id="statusMessage" class="status-text">Ви не авторизовані.</p>
+        <div class="controls">
+            <button type="button" id="openLoginBtn" class="btn btn-primary">Увійти в акаунт</button>
+            <button type="button" id="logoutBtn" class="btn btn-secondary hide">Вийти</button>
+        </div>
+    </div>
+
+    <!-- Модальне вікно входу -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <button type="button" id="closeModalBtn" class="close-btn" title="Закрити вікно">&times;</button>
             
             <h2>Вхід на сайт</h2>
-            
-            <form action="#" method="POST">
+            <p class="subtitle">Введіть свої облікові дані для авторизації</p>
+
+            <form id="loginForm" class="auth-form">
                 <div class="form-group">
-                    <label for="login-email">Логін або Електронна адреса</label>
-                    <input type="text" id="login-email" name="login-email" required>
+                    <label for="loginInput">Логін або Email</label>
+                    <input type="text" id="loginInput" name="login" placeholder="Введіть логін або email" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="password">Пароль</label>
-                    <input type="password" id="password" name="password" required>
+                    <label for="passwordInput">Пароль</label>
+                    <input type="password" id="passwordInput" name="password" placeholder="Введіть пароль" required>
                 </div>
 
-                <div class="form-group-checkbox">
-                    <input type="checkbox" id="remember-me" name="remember-me">
-                    <label for="remember-me">Запам'ятати мене</label>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="rememberMe" name="rememberMe">
+                    <label for="rememberMe">Запам'ятати мене</label>
                 </div>
 
                 <div class="form-actions">
-                    <button type="submit" class="btn btn-submit">Увійти</button>
-                    <button type="button" class="btn btn-cancel" id="cancelBtn">Відмінити</button>
+                    <button type="submit" class="btn btn-primary">Увійти</button>
+                    <button type="button" id="cancelBtn" class="btn btn-cancel">Відмінити</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <script>
-        'use strict';
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const isAuthorized = false;
-
-            if (isAuthorized) {
-                console.log('Користувач вже авторизований.');
-                const modal = document.querySelector('#loginModal');
-                if (modal) {
-                    modal.style.display = 'none';
-                }
-            } else {
-                console.log('Користувач не авторизований. Відображається модальне вікно входу.');
-            }
-
-            const modal = document.querySelector('#loginModal');
-            const closeModalBtn = document.querySelector('#closeModalBtn');
-            const cancelBtn = document.querySelector('#cancelBtn');
-
-            const hideModal = () => {
-                if (modal) {
-                    modal.style.display = 'none';
-                }
-            };
-
-            if (closeModalBtn) {
-                closeModalBtn.addEventListener('click', hideModal);
-            }
-
-            if (cancelBtn) {
-                cancelBtn.addEventListener('click', hideModal);
-            }
-        });
-    </script>
+    <script src="login.js"></script>
 </body>
 </html>
