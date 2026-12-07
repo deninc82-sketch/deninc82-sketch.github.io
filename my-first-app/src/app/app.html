@@ -1,0 +1,68 @@
+<section style="border: 2px solid #ea580c; padding: 16px; border-radius: 8px; max-width: 500px; font-family: sans-serif; margin-bottom: 20px;">
+  <h2>Урок #43: Власні пайпи (Pipes)</h2>
+
+  <!-- Завдання 1: Скорочення тексту -->
+  <p><strong>За замовчуванням (20 символів):</strong><br />
+    {{ longDescription | truncate }}
+  </p>
+
+  <p><strong>З параметрами (50 символів + ' [читати далі]'):</strong><br />
+    {{ longDescription | truncate:50:' [читати далі]' }}
+  </p>
+
+  <hr style="margin: 12px 0;" />
+
+  <!-- Завдання 2: Приховування конфіденційної інформації -->
+  <p><strong>Номер картки:</strong> {{ cardNumber | mask }}</p>
+  <p><strong>Номер телефону:</strong> {{ phoneNumber | mask }}</p>
+</section>
+
+<hr />
+<section style="border: 2px solid #9333ea; padding: 16px; border-radius: 8px; max-width: 500px; font-family: sans-serif; margin-bottom: 20px;">
+  <h2>Урок #42: Власні директиви</h2>
+
+  <p appHighlight style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+    Наведіть на мене курсор (жовтий колір за замовчуванням)
+  </p>
+
+  <p [appHighlight]="'lightblue'" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+    Наведіть на мене курсор (передано блакитний колір 'lightblue')
+  </p>
+
+  <div style="margin-top: 12px;">
+    <label for="numInput"><strong>Поле тільки для цифр:</strong></label><br />
+    <input
+      id="numInput"
+      type="text"
+      appOnlyNumbers
+      placeholder="Спробуйте ввести літери або цифри..."
+      style="padding: 8px; width: 100%; box-sizing: border-box; margin-top: 4px;"
+    />
+  </div>
+</section>
+
+<hr />
+<section style="border: 2px solid #16a34a; padding: 16px; border-radius: 8px; max-width: 500px; font-family: sans-serif; margin-bottom: 20px;">
+  <h2>Урок #41: Model Signal</h2>
+
+  <h3>Батьківський компонент — Сигнал (значення: {{ parentCount() }})</h3>
+  <app-custom-counter [(count)]="parentCount"></app-custom-counter>
+
+  <hr style="margin: 16px 0;" />
+
+  <h3>Батьківський компонент — Звичайна змінна (значення: {{ simpleCount }})</h3>
+  <app-custom-counter [(count)]="simpleCount"></app-custom-counter>
+</section>
+
+<hr />
+<app-navbar></app-navbar>
+<hr />
+<app-details-toggle></app-details-toggle>
+<hr />
+<app-order-tracker></app-order-tracker>
+<hr />
+<app-header></app-header>
+<hr />
+<app-user-profile></app-user-profile>
+<hr />
+<app-developer-card></app-developer-card>

@@ -1,0 +1,11 @@
+<div style="margin-top: 12px;">
+  <button type="button" (click)="toggleMap()">
+    {{ showMap ? 'Приховати місцезнаходження' : 'Показати місцезнаходження на мапі' }}
+  </button>
+
+  @if (showMap) {
+    <div style="margin-top: 10px; padding: 12px; background: #f3f4f6; border-radius: 6px; border: 1px solid #d1d5db;">
+      📍 <strong>Наша адреса:</strong> м. Київ, вул. Хрещатик, 1 (Офіс 404)
+    </div>
+  }
+</div>

@@ -1,0 +1,10 @@
+<div style="border: 1px solid #ccc; padding: 16px; border-radius: 8px; max-width: 300px; font-family: sans-serif; margin-top: 20px;">
+  <img [src]="avatarUrl" alt="Аватар розробника" width="80" height="80" />
+
+  <h2>{{ username }}</h2>
+  <p><strong>Роль:</strong> {{ role }}</p>
+  <p><strong>Загальна кількість навичок:</strong> {{ skillsCount }}</p>
+  <p><strong>Подвоєна кількість навичок:</strong> {{ skillsCount * 2 }}</p>
+
+  <button [disabled]="isOnline === false">Надіслати повідомлення</button>
+</div>

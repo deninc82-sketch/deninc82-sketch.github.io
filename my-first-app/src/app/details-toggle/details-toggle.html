@@ -1,0 +1,13 @@
+<div style="border: 1px solid #ccc; padding: 16px; border-radius: 8px; max-width: 400px; font-family: sans-serif; margin-bottom: 20px;">
+  <h3>Вправа 1: Показ деталей</h3>
+  
+  <button (click)="toggleDetails()">
+    {{ isVisible ? 'Приховати деталі' : 'Показати деталі' }}
+  </button>
+
+  @if (isVisible) {
+    <p style="margin-top: 12px; color: #333;">
+      Ось детальна інформація про товар або замовлення, яка з'являється після натискання на кнопку!
+    </p>
+  }
+</div>

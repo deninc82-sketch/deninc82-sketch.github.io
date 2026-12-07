@@ -1,0 +1,9 @@
+<header style="border: 1px solid #ccc; padding: 16px; border-radius: 8px; max-width: 400px; font-family: sans-serif; margin-bottom: 20px;">
+  @if (isLoggedIn) {
+    <p>Вітаємо, {{ username }}!</p>
+    <button>Вийти</button>
+  } @else {
+    <button style="margin-right: 8px;">Увійти</button>
+    <button>Зареєструватися</button>
+  }
+</header>
